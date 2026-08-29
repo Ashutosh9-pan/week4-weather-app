@@ -1,5 +1,9 @@
 # WeatherNow 🌤️
 
+### 🌐 Live Demo
+
+https://week4-weather-app-theta.vercel.app/
+
 WeatherNow is a responsive weather web application built using HTML, CSS, and JavaScript. It fetches real-time weather information from the OpenWeather API and provides current weather conditions, upcoming forecasts, a 5-day forecast, city autocomplete, favorite cities, geolocation, and temperature unit conversion.
 
 ## Features
