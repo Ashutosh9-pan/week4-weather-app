@@ -1,6 +1,6 @@
 # WeatherNow 🌤️
 
-WeatherNow is a responsive weather application built using HTML, CSS, and JavaScript. It fetches real-time weather information from the OpenWeather API and provides current weather conditions, upcoming forecasts, a 5-day forecast, city autocomplete, favorite cities, geolocation, and temperature unit conversion.
+WeatherNow is a responsive weather web application built using HTML, CSS, and JavaScript. It fetches real-time weather information from the OpenWeather API and provides current weather conditions, upcoming forecasts, a 5-day forecast, city autocomplete, favorite cities, geolocation, and temperature unit conversion.
 
 ## Features
 
