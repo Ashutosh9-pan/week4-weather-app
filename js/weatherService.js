@@ -1,8 +1,7 @@
 class WeatherService {
     constructor() {
-this.apiKey =
-    window.WEATHER_API_KEY || "";
-        
+        this.apiKey =
+            window.WEATHER_API_KEY || "";
 
         this.baseUrl =
             "https://api.openweathermap.org";
@@ -12,14 +11,28 @@ this.apiKey =
 
         this.cacheDuration =
             10 * 60 * 1000;
+
+        // Local development uses config.js.
+        // Vercel production uses /api/weather proxy.
+        this.isLocal =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1";
     }
 
 
     ensureApiKey() {
+        // API key is only required in the browser
+        // while running locally.
+        if (!this.isLocal) {
+            return;
+        }
+
         if (
             !this.apiKey ||
             this.apiKey ===
-                "PASTE_YOUR_OPENWEATHER_API_KEY_HERE"
+                "PASTE_YOUR_OPENWEATHER_API_KEY_HERE" ||
+            this.apiKey ===
+                "YOUR_OPENWEATHER_API_KEY"
         ) {
             throw new Error(
                 "OpenWeather API key is missing."
@@ -147,14 +160,25 @@ this.apiKey =
             return cached;
         }
 
-        const url =
-            `${this.baseUrl}` +
-            `/data/2.5/weather` +
-            `?q=${encodeURIComponent(
-                cityName.trim()
-            )}` +
-            `&appid=${this.apiKey}` +
-            `&units=metric`;
+        let url;
+
+        if (this.isLocal) {
+            url =
+                `${this.baseUrl}` +
+                `/data/2.5/weather` +
+                `?q=${encodeURIComponent(
+                    cityName.trim()
+                )}` +
+                `&appid=${this.apiKey}` +
+                `&units=metric`;
+        } else {
+            url =
+                `/api/weather` +
+                `?type=current-city` +
+                `&city=${encodeURIComponent(
+                    cityName.trim()
+                )}`;
+        }
 
         const data =
             await this.fetchJson(url);
@@ -194,13 +218,31 @@ this.apiKey =
             return cached;
         }
 
-        const url =
-            `${this.baseUrl}` +
-            `/data/2.5/weather` +
-            `?lat=${latitude}` +
-            `&lon=${longitude}` +
-            `&appid=${this.apiKey}` +
-            `&units=metric`;
+        let url;
+
+        if (this.isLocal) {
+            url =
+                `${this.baseUrl}` +
+                `/data/2.5/weather` +
+                `?lat=${encodeURIComponent(
+                    latitude
+                )}` +
+                `&lon=${encodeURIComponent(
+                    longitude
+                )}` +
+                `&appid=${this.apiKey}` +
+                `&units=metric`;
+        } else {
+            url =
+                `/api/weather` +
+                `?type=current-coordinates` +
+                `&lat=${encodeURIComponent(
+                    latitude
+                )}` +
+                `&lon=${encodeURIComponent(
+                    longitude
+                )}`;
+        }
 
         const data =
             await this.fetchJson(url);
@@ -240,13 +282,31 @@ this.apiKey =
             return cached;
         }
 
-        const url =
-            `${this.baseUrl}` +
-            `/data/2.5/forecast` +
-            `?lat=${latitude}` +
-            `&lon=${longitude}` +
-            `&appid=${this.apiKey}` +
-            `&units=metric`;
+        let url;
+
+        if (this.isLocal) {
+            url =
+                `${this.baseUrl}` +
+                `/data/2.5/forecast` +
+                `?lat=${encodeURIComponent(
+                    latitude
+                )}` +
+                `&lon=${encodeURIComponent(
+                    longitude
+                )}` +
+                `&appid=${this.apiKey}` +
+                `&units=metric`;
+        } else {
+            url =
+                `/api/weather` +
+                `?type=forecast` +
+                `&lat=${encodeURIComponent(
+                    latitude
+                )}` +
+                `&lon=${encodeURIComponent(
+                    longitude
+                )}`;
+        }
 
         const data =
             await this.fetchJson(url);
@@ -287,14 +347,28 @@ this.apiKey =
             return cached;
         }
 
-        const url =
-            `${this.baseUrl}` +
-            `/geo/1.0/direct` +
-            `?q=${encodeURIComponent(
-                cleanQuery
-            )}` +
-            `&limit=${limit}` +
-            `&appid=${this.apiKey}`;
+        let url;
+
+        if (this.isLocal) {
+            url =
+                `${this.baseUrl}` +
+                `/geo/1.0/direct` +
+                `?q=${encodeURIComponent(
+                    cleanQuery
+                )}` +
+                `&limit=${limit}` +
+                `&appid=${this.apiKey}`;
+        } else {
+            url =
+                `/api/weather` +
+                `?type=search` +
+                `&q=${encodeURIComponent(
+                    cleanQuery
+                )}` +
+                `&limit=${encodeURIComponent(
+                    limit
+                )}`;
+        }
 
         const data =
             await this.fetchJson(url);
